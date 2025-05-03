@@ -1,187 +1,133 @@
 # Traffic Checker Monorepo
 
-## 🏗️ Monorepo Setup
-- [x] Initialize monorepo with `pnpm init`
-- [x] Create `pnpm-workspace.yaml` with apps and packages configuration
-- [x] Set up Turborepo configuration in `turbo.json`
-- [x] Add root `package.json` scripts for dev/build/lint/test
-- [x] Create shared `tsconfig.json` base configuration
-- [x] Set up ESLint and Prettier configurations
+Welcome to the Traffic Checker Monorepo! This repository contains the codebase for the Traffic Checker application, built to monitor and analyze traffic data effectively.
 
-## 📦 Shared Package
-- [x] Create `packages/shared` directory structure
-- [x] Initialize shared package with `pnpm init`
-- [x] Set up TypeScript configuration
-- [x] Create shared interfaces:
-  - [x] `traffic.interface.ts`
-  - [x] `auth.interface.ts`
-- [x] Create DTOs:
-  - [x] `traffic.dto.ts`
-  - [x] `api-response.dto.ts`
-- [x] Configure barrel exports in `index.ts`
+## Table of Contents
 
-## 🖥️ Frontend (Next.js)
-### Core Setup
-- [x] Initialize Next.js app with TypeScript
-- [x] Configure Tailwind CSS
-- [x] Set up shadcn-ui components
-- [x] Add required dependencies (axios, date-fns, etc.)
+1. [Overview](#overview)
+2. [Features](#features)
+3. [Monorepo Structure](#monorepo-structure)
+4. [Getting Started](#getting-started)
+    - [Prerequisites](#prerequisites)
+    - [Installation](#installation)
+    - [Running the Application](#running-the-application)
+5. [Contributing](#contributing)
+6. [License](#license)
+7. [Acknowledgments](#acknowledgments)
 
-### File Structure Implementation
-- [x] Create app router structure:
-  - [x] `(marketing)/layout.tsx`
-  - [x] `(marketing)/page.tsx`
-  - [x] `traffic-checker/page.tsx`
+## Overview
 
-### Components
-- [x] Implement TrafficChecker components:
-  - [x] `TrafficChecker.tsx` (main component)
-  - [x] `TrafficForm.tsx` (search form)
-  - [x] `TrafficResult.tsx` (results display)
-  - [x] `TrafficStats.tsx` (stat cards)
+The Traffic Checker application is designed to monitor real-time traffic patterns, analyze data trends, and provide actionable insights. This application is implemented with a focus on scalability, performance, and ease of use, leveraging modern web development practices.
 
-### Utilities
-- [x] Create API client in `lib/api-client.ts`
-- [x] Add form validation utilities
-- [x] Set up error handling helpers
-- [x] Create traffic data formatting utilities
+## Features
 
-### Styling
-- [x] Configure global styles
-- [x] Add custom Tailwind theme
-- [x] Set up responsive design breakpoints
+- **Real-time Traffic Monitoring**: View real-time traffic data visually.
+- **Data Analysis**: Process and analyze traffic trends over time.
+- **User-friendly Interface**: Built with a clean and intuitive UI using TypeScript and CSS.
+- **Containerized Deployment**: Easily deployable using Docker.
 
-### Testing
-- [x] Add Jest/React Testing Library
-- [x] Write component tests
-- [x] Add Storybook for UI components
+## Monorepo Structure
 
-## ⚙️ Backend (Nest.js)
-### Core Setup
-- [x] Initialize Nest.js application
-- [x] Configure Prisma with PostgreSQL
-- [x] Set up Argon2 for password hashing
-- [x] Add class-validator for DTO validation
-- [x] Configure global pipes and filters
+This repository follows a monorepo structure, organizing multiple applications or packages under a single repository for streamlined development and maintenance.
 
-### Modules Implementation
-- [x] Auth Module:
-  - [x] JWT strategy
-  - [x] Local strategy
-  - [x] Auth controller
-  - [x] Auth service
-  - [x] User entity
+The repository contains the following key directories and files:
 
-- [x] Traffic Module:
-  - [x] Traffic controller
-  - [x] Traffic service
-  - [x] DTOs for requests/responses
-  - [x] API documentation (Swagger)
+- **`/apps`**: Contains the main applications (frontend and backend).
+- **`/libs`**: Shared libraries and utilities used across the applications.
+- **`/docker`**: Docker-related configuration files.
+- **Other Configurations**:
+  - `package.json`: Dependency management.
+  - `.dockerignore`: Specifies files to ignore during Docker builds.
+  - `.github`: Contains GitHub Actions workflows and issue templates.
 
-### Database
-- [x] Prisma schema definition
-- [x] Database migrations setup
-- [x] Seed script for initial data
-- [x] Prisma client extensions
+## Getting Started
 
-### API Endpoints
-- [x] Traffic data endpoints:
-  - [x] GET `/traffic/:url` - Get traffic data
-  - [x] POST `/traffic/refresh` - Refresh data
-  - [x] GET `/traffic/history` - Get historical data
-
-- [x] Auth endpoints:
-  - [x] POST `/auth/login`
-  - [x] POST `/auth/register`
-  - [x] GET `/auth/me`
-
-### Testing
-- [x] Jest configuration
-- [x] E2E test setup
-- [x] Unit tests for services
-- [x] Integration tests for controllers
-
-## 🔗 Integration
-- [x] Connect frontend to backend API
-- [x] Set up CORS configuration
-- [x] Implement authentication flow
-- [x] Add request/response interceptors
-- [x] Set up error handling between layers
-
-## 🚀 Deployment Prep
-- [x] Dockerize applications
-- [x] Set up environment variables
-- [x] Configure production builds
-- [x] Add health check endpoints
-
-## 📚 Documentation
-- [x] Write README for each package
-- [x] Add API documentation
-- [x] Create development guide
-- [x] Add contribution guidelines
-
-## ✅ Final Checks
-- [x] Verify TypeScript strict mode compliance
-- [x] Run full test suite
-- [x] Check all linting rules
-- [x] Validate production builds
-- [x] Test all user flows
-
-## Development Guide
+Follow these steps to set up and run the Traffic Checker application.
 
 ### Prerequisites
-- Node.js (>=14.x)
-- pnpm (>=6.x)
-- Docker (for running PostgreSQL)
 
-### Getting Started
+Ensure you have the following installed on your system:
 
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/githubnext/workspace-blank.git
-   cd workspace-blank
-   ```
+- **Node.js** (v16 or later): [Download here](https://nodejs.org/)
+- **Docker** (optional for containerized deployment): [Download here](https://www.docker.com/)
+- **Git**: [Download here](https://git-scm.com/)
 
-2. Install dependencies:
-   ```sh
-   pnpm install
-   ```
+### Installation
 
-3. Set up environment variables:
-   - Copy `.env.example` to `.env` and update the values as needed.
+1. **Clone the Repository**:
+    ```bash
+    git clone https://github.com/sisovin/traffic-checker-monorepo.git
+    cd traffic-checker-monorepo
+    ```
 
-4. Run the development servers:
-   ```sh
-   pnpm dev
-   ```
+2. **Install Dependencies**:
+    ```bash
+    npm install
+    ```
 
-### Project Structure
+### Running the Application
 
-- `apps/`: Contains the frontend and backend applications.
-  - `frontend/`: Next.js application.
-  - `backend/`: Nest.js application.
-- `packages/`: Contains shared packages.
-  - `shared/`: Shared TypeScript interfaces and DTOs.
+#### Development Mode
 
-### Scripts
+To run the application in development mode with hot-reloading:
 
-- `pnpm dev`: Run development servers for both frontend and backend.
-- `pnpm build`: Build both frontend and backend applications.
-- `pnpm lint`: Lint the codebase using ESLint.
-- `pnpm test`: Run tests for both frontend and backend.
+```bash
+npm run dev
+```
 
-### Contribution Guidelines
+#### Production Mode
+
+To build and run the application in production mode:
+
+```bash
+npm run build
+npm start
+```
+
+#### Using Docker
+
+To build and run the application using Docker:
+
+1. Build the Docker image:
+    ```bash
+    docker build -t traffic-checker .
+    ```
+
+2. Run the container:
+    ```bash
+    docker run -p 3000:3000 traffic-checker
+    ```
+
+Access the application at `http://localhost:3000`.
+
+## Contributing
+
+Contributions are welcome! To contribute:
 
 1. Fork the repository.
-2. Create a new branch for your feature or bugfix.
-3. Make your changes.
-4. Ensure all tests pass.
-5. Submit a pull request.
+2. Create a new branch for your feature or bug fix:
+    ```bash
+    git checkout -b feature/your-feature-name
+    ```
+3. Make your changes and commit them:
+    ```bash
+    git commit -m "Add your message here"
+    ```
+4. Push to your branch:
+    ```bash
+    git push origin feature/your-feature-name
+    ```
+5. Open a pull request.
 
-### API Documentation
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and ensure your code passes all tests before submitting your pull request.
 
-The backend API is documented using Swagger. Once the backend server is running, you can access the API documentation at `http://localhost:3000/api`.
+## License
 
-### License
+This repository is licensed under the [MIT License](LICENSE). See the LICENSE file for more details.
 
-This project is licensed under the MIT License.
+## Acknowledgments
+
+- Thanks to all the contributors who have helped improve this project.
+- Special thanks to the developers who created the tools and frameworks used in this project, including TypeScript, Docker, and Node.js.
+
+---
