@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    color: #333;
+  }
+
+  p {
+    font-family: 'Inter', sans-serif;
+    color: #555;
+  }
+}
+
+@layer components {
+  .traffic-checker {
+    @apply p-4 bg-white rounded-lg shadow-md;
+  }
+
+  .traffic-form {
+    @apply flex flex-col space-y-4;
+  }
+
+  .url-input {
+    @apply border border-gray-300 p-2 rounded-md;
+  }
+
+  .search-button {
+    @apply bg-blue-500 text-white p-2 rounded-md;
+  }
+
+  .traffic-result {
+    @apply mt-4 p-4 bg-gray-100 rounded-lg;
+  }
+
+  .traffic-stats {
+    @apply mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4;
+  }
+
+  .stat-card {
+    @apply p-4 bg-white rounded-lg shadow-md;
+  }
+}
+
+@layer utilities {
+  .bg-primary {
+    background-color: #1a73e8;
+  }
+
+  .text-primary {
+    color: #1a73e8;
+  }
+
+  .border-primary {
+    border-color: #1a73e8;
+  }
+}
